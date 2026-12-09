@@ -263,6 +263,46 @@ describe('BodyPortal', () => {
 `);
   });
 
+  it('sets aria-* props on the element, and removes them on unmount', () => {
+    const { unmount } = render(
+      <BodyPortal slot='toast' aria-live='polite' aria-atomic={true} ariaLabel='Notices'>Message</BodyPortal>,
+      { container: root }
+    );
+
+    const portal = document.body.querySelector('[data-portal-slot="toast"]') as HTMLElement;
+    expect(portal.getAttribute('aria-live')).toBe('polite');
+    expect(portal.getAttribute('aria-atomic')).toBe('true');
+    expect(portal.getAttribute('aria-label')).toBe('Notices');
+
+    unmount();
+
+    expect(portal.hasAttribute('aria-live')).toBe(false);
+    expect(portal.hasAttribute('aria-atomic')).toBe(false);
+    expect(portal.hasAttribute('aria-label')).toBe(false);
+  });
+
+  it('updates aria-* props when they change', () => {
+    const { rerender } = render(<BodyPortal slot='toast' aria-live='polite'>Message</BodyPortal>, { container: root });
+    const portal = document.body.querySelector('[data-portal-slot="toast"]') as HTMLElement;
+
+    rerender(<BodyPortal slot='toast' aria-live='assertive' aria-busy={true}>Message</BodyPortal>);
+
+    expect(document.body.querySelector('[data-portal-slot="toast"]')).toBe(portal);
+    expect(portal.getAttribute('aria-live')).toBe('assertive');
+    expect(portal.getAttribute('aria-busy')).toBe('true');
+
+    rerender(<BodyPortal slot='toast'>Message</BodyPortal>);
+
+    expect(portal.hasAttribute('aria-live')).toBe(false);
+    expect(portal.hasAttribute('aria-busy')).toBe(false);
+  });
+
+  it('does not set an aria-* prop that is undefined', () => {
+    render(<BodyPortal slot='toast' aria-live={undefined}>Message</BodyPortal>, { container: root });
+
+    expect(document.body.querySelector('[data-portal-slot="toast"]')?.hasAttribute('aria-live')).toBe(false);
+  });
+
   it('applies CSS variables from style prop', () => {
     render(
       <BodyPortal

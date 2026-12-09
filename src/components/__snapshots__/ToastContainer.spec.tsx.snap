@@ -6,6 +6,7 @@ exports[`BodyPortalToastContainer matches snapshot 1`] = `
     id="root"
   />
   <div
+    aria-live="polite"
     class="toast-container"
     data-portal-slot="toast"
   >
@@ -76,6 +77,7 @@ exports[`BodyPortalToastContainer uses inline prop 1`] = `
     id="root"
   />
   <div
+    aria-live="polite"
     class="toast-container toast-container-inline"
     data-portal-slot="toast"
   >

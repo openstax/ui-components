@@ -29,6 +29,19 @@ describe('BodyPortalToastContainer', () => {
     expect(document.body).toMatchSnapshot();
   });
 
+  it('is a polite live region on the page before any toast arrives', () => {
+    const { rerender } = render(<BodyPortalToastContainer toasts={[]} />, { container: root });
+    const region = document.body.querySelector('.toast-container') as HTMLElement;
+
+    expect(region.getAttribute('aria-live')).toBe('polite');
+    expect(region.textContent).toBe('');
+
+    rerender(<BodyPortalToastContainer toasts={toasts} />);
+
+    expect(document.body.querySelector('.toast-container')).toBe(region);
+    expect(region.textContent).toContain('Neutral');
+  });
+
   it('runs callback', () => {
     const callback = jest.fn();
     render(<BodyPortalToastContainer toasts={toasts} onDismissToast={callback} />, { container: root });

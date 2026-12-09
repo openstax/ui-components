@@ -130,6 +130,14 @@ drop any `ref`. The two known consumers, assignments and lti-gateway, pass only 
 
 ### Fixed
 
+#### `BodyPortal` sets `aria-*` props on its element (CORE-3285)
+
+`BodyPortal` ignored every prop it did not list, so `BodyPortalToastContainer` never got its
+`aria-live="polite"` and screen readers did not announce toasts. `BodyPortal` now sets any
+`aria-*` prop on the element it adds to `<body>` (`ariaLabel` still works). An app should also
+render the container before the first toast arrives: a live region that appears together with
+its text is not announced.
+
 #### `CloseModalButton` has 3:1 contrast on the modal header (CORE-4150)
 
 The default close button was `--ox-color-neutral-medium` (#a0a0a0) on the modal header's
