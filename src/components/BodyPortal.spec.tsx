@@ -297,6 +297,44 @@ describe('BodyPortal', () => {
     expect(portal.hasAttribute('aria-busy')).toBe(false);
   });
 
+  it('keeps the element in <body>, and focus inside it, when an aria-* prop changes', () => {
+    const { rerender } = render(
+      <BodyPortal slot='toast' role='status' className='keep' aria-busy={false}><input aria-label='Name' /></BodyPortal>,
+      { container: root }
+    );
+    const portal = document.body.querySelector('[data-portal-slot="toast"]') as HTMLElement;
+    const input = portal.querySelector('input') as HTMLInputElement;
+    input.focus();
+    const observer = new MutationObserver(() => undefined);
+    observer.observe(document.body, { childList: true });
+
+    rerender(<BodyPortal slot='toast' role='status' className='keep' aria-busy={true}><input aria-label='Name' /></BodyPortal>);
+
+    expect(observer.takeRecords()).toHaveLength(0);
+    observer.disconnect();
+    expect(document.activeElement).toBe(input);
+    expect(portal.getAttribute('aria-busy')).toBe('true');
+    expect(portal.getAttribute('role')).toBe('status');
+    expect(portal.className).toBe('keep');
+  });
+
+  it('uses aria-label when both aria-label and ariaLabel are given', () => {
+    render(<BodyPortal slot='toast' ariaLabel='A' aria-label='B'>Message</BodyPortal>, { container: root });
+
+    expect(document.body.querySelector('[data-portal-slot="toast"]')?.getAttribute('aria-label')).toBe('B');
+  });
+
+  it('sets aria-* props on the new element when the tag changes', () => {
+    const { rerender } = render(<BodyPortal slot='toast' tagName='div' aria-live='polite'>Message</BodyPortal>, { container: root });
+
+    rerender(<BodyPortal slot='toast' tagName='section' aria-live='polite'>Message</BodyPortal>);
+
+    const portals = document.body.querySelectorAll('[data-portal-slot="toast"]');
+    expect(portals).toHaveLength(1);
+    expect(portals[0].tagName).toBe('SECTION');
+    expect(portals[0].getAttribute('aria-live')).toBe('polite');
+  });
+
   it('does not set an aria-* prop that is undefined', () => {
     render(<BodyPortal slot='toast' aria-live={undefined}>Message</BodyPortal>, { container: root });
 

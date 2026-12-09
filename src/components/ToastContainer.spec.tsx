@@ -76,9 +76,9 @@ describe.each([
     render(<Container toasts={toasts} onDismissToast={callback} />, { container: root });
     act(() => {
       jest.advanceTimersByTime(10000);
-      expect(callback).toHaveBeenCalledWith('3');
-      expect(callback).toHaveBeenCalledWith('2');
     });
+    expect(callback).toHaveBeenCalledWith('3');
+    expect(callback).toHaveBeenCalledWith('2');
   });
 });
 
