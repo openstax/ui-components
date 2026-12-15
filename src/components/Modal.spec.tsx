@@ -59,8 +59,16 @@ describe('Modal', () => {
     // jsdom does not apply stylesheets, so the rule is checked in the source.
     const css = fs.readFileSync(path.join(__dirname, 'Modal.css'), 'utf8');
 
-    it('has a transparent border so the card keeps an edge in forced-colors mode', () => {
-      expect(css).toMatch(/\.modal-card\s*\{[^}]*border:\s*0\.1rem solid transparent/);
+    it('has a border in forced-colors mode, which drops its box-shadow', () => {
+      expect(css).toMatch(/@media \(forced-colors: active\)\s*\{\s*\.modal-card\s*\{[^}]*border:/);
+    });
+
+    it('has no border outside forced-colors mode', () => {
+      expect(css).not.toMatch(/^\.modal-card\s*\{[^}]*border:/m);
+    });
+
+    it('keeps its declared width when the border is added', () => {
+      expect(css).toMatch(/@media \(forced-colors: active\)\s*\{\s*\.modal-card\s*\{[^}]*box-sizing:\s*border-box/);
     });
   });
 });

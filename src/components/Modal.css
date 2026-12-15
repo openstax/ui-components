@@ -8,12 +8,18 @@
   width: 40rem;
   background-color: var(--ox-color-white);
   box-shadow: 0 0 2rem rgba(0, 0, 0, 0.05), 0 0 4rem rgba(0, 0, 0, 0.08);
-  /* Forced-colors mode drops box-shadow; a transparent border is drawn there, so the card keeps an edge. */
-  border: 0.1rem solid transparent;
   color: var(--modal-text-color, var(--ox-color-neutral-darker));
   font-size: 1.6rem;
   line-height: 2.5rem;
   outline: none;
+}
+
+/* Forced-colors mode drops box-shadow, so the card needs a border to keep an edge. */
+@media (forced-colors: active) {
+  .modal-card {
+    box-sizing: border-box;
+    border: 0.1rem solid CanvasText;
+  }
 }
 
 .modal-header {

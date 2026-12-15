@@ -194,7 +194,7 @@ describe('Tree', () => {
     const css = fs.readFileSync(path.join(__dirname, 'Tree.css'), 'utf8');
 
     it('gives the chevron button an outline when it has keyboard focus', () => {
-      expect(css).toMatch(/\.tree-chevron button:focus-visible\s*\{[^}]*outline:\s*0\.2rem/);
+      expect(css).toMatch(/\.tree-chevron-button\[data-focus-visible\]\s*\{[^}]*outline:\s*0\.2rem/);
     });
   });
 });

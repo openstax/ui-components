@@ -137,7 +137,8 @@ The `TreeChevron` button had `all: unset`, which removed its focus ring. It now 
 react-aria keeps it out of the tab order and focus stays on the row.
 
 `ModalCard` had only a `box-shadow` for an edge, which forced-colors mode (Windows contrast
-themes) drops. It now has a transparent border, which forced-colors mode draws.
+themes) drops. In forced-colors mode it now has a border, drawn inside its 40rem width. Other
+modes are unchanged.
 
 #### `CloseModalButton` has 3:1 contrast on the modal header (CORE-4150)
 

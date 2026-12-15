@@ -38,7 +38,7 @@
   height: 100%;
 }
 
-.tree-chevron button:focus-visible {
+.tree-chevron-button[data-focus-visible] {
   outline: 0.2rem auto Highlight;
   outline: 0.2rem auto -webkit-focus-ring-color;
 }
