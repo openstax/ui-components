@@ -15,6 +15,10 @@ const globalCss = `
     height: 100%;
     margin: 0;
   }
+  /* Ladle sets min-height: max-content on the sidebar, which stops its overflow: auto from scrolling. */
+  [data-mode="full"] .ladle-aside {
+    min-height: 0;
+  }
 `;
 
 export const Provider: GlobalProvider = ({ children }) => (
