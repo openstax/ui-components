@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import { act, render } from '@testing-library/react';
 import { Mask, Modal, ModalBody, ModalCard, ModalWrapper } from './Modal';
 import userEvent from '@testing-library/user-event';
@@ -51,5 +53,14 @@ describe('Modal', () => {
     });
 
     expect(onClose).toHaveBeenCalled();
+  });
+
+  describe('card edge', () => {
+    // jsdom does not apply stylesheets, so the rule is checked in the source.
+    const css = fs.readFileSync(path.join(__dirname, 'Modal.css'), 'utf8');
+
+    it('has a transparent border so the card keeps an edge in forced-colors mode', () => {
+      expect(css).toMatch(/\.modal-card\s*\{[^}]*border:\s*0\.1rem solid transparent/);
+    });
   });
 });

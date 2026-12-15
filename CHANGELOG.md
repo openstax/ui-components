@@ -130,6 +130,15 @@ drop any `ref`. The two known consumers, assignments and lti-gateway, pass only 
 
 ### Fixed
 
+#### Keyboard focus and forced-colors edges in `Tree` and `Modal` (CORE-2906)
+
+The `TreeChevron` button had `all: unset`, which removed its focus ring. It now has a
+`:focus-visible` outline, so the ring shows if the button ever becomes a tab stop. Today
+react-aria keeps it out of the tab order and focus stays on the row.
+
+`ModalCard` had only a `box-shadow` for an edge, which forced-colors mode (Windows contrast
+themes) drops. It now has a transparent border, which forced-colors mode draws.
+
 #### `CloseModalButton` has 3:1 contrast on the modal header (CORE-4150)
 
 The default close button was `--ox-color-neutral-medium` (#a0a0a0) on the modal header's
