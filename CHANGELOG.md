@@ -135,9 +135,9 @@ drop any `ref`. The two known consumers, assignments and lti-gateway, pass only 
 The `Info` icon (the default for `TooltipGroup`), `LeftArrow` and `RightArrow` (used by
 `ButtonNav` and the `SidebarNav` toggle) were `#959595`, which is 2.65:1 on `#f1f1f1` and
 2.995:1 on white, below the 3:1 that WCAG 1.4.11 asks of an icon that carries meaning. They
-are now `--ox-color-dark-gray` (`#757575`), 4.08:1 on `#f1f1f1` and 4.61:1 on white. The
-`SidebarNav` toggle border is the same grey and changes with them. The icons and the border
-are visibly darker.
+are now `#757575` (`palette.darkGray`, the same value as `--ox-color-dark-gray`), 4.08:1 on
+`#f1f1f1` and 4.61:1 on white. The `SidebarNav` toggle border uses `--ox-color-dark-gray`.
+The icons and the border are visibly darker.
 
 #### `CloseModalButton` has 3:1 contrast on the modal header (CORE-4150)
 
