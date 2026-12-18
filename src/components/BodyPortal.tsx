@@ -29,9 +29,10 @@ export type BodyPortalProps = React.PropsWithChildren<{
   tagName?: string;
   id?: string;
   'data-testid'?: string;
+  /** Same as aria-label. If both are given, aria-label is used. */
   ariaLabel?: string;
   style?: CSSPropertiesWithVariables;
-}>;
+} & React.AriaAttributes>;
 
 export const BodyPortal = React.forwardRef<HTMLElement, BodyPortalProps>((
   { children, className, role, slot, tagName, id, ariaLabel, style, ...props }, ref?: React.ForwardedRef<HTMLElement>
@@ -54,6 +55,8 @@ export const BodyPortal = React.forwardRef<HTMLElement, BodyPortalProps>((
   const bodyPortalOrderedRefs = React.useContext(BodyPortalSlotsContext);
   const testId = props['data-testid'];
 
+  const appliedAria = React.useRef<string[]>([]);
+
   // Effect for creating/destroying the portal element and setting non-style props
   React.useLayoutEffect(() => {
     const element = internalRef.current;
@@ -69,8 +72,6 @@ export const BodyPortal = React.forwardRef<HTMLElement, BodyPortalProps>((
 
     if (slot) { element.dataset.portalSlot = slot; }
 
-    if (ariaLabel) element.setAttribute('aria-label', ariaLabel);
-
     document.body.insertBefore(element, getInsertBeforeTarget(bodyPortalOrderedRefs, slot));
 
     return () => {
@@ -82,7 +83,8 @@ export const BodyPortal = React.forwardRef<HTMLElement, BodyPortalProps>((
 
       if (role) { element.removeAttribute('role'); }
 
-      if (ariaLabel) { element.removeAttribute('aria-label'); }
+      appliedAria.current.forEach((name) => element.removeAttribute(name));
+      appliedAria.current = [];
 
       if (className) { element.classList.remove(...className.split(' ')); }
 
@@ -90,7 +92,27 @@ export const BodyPortal = React.forwardRef<HTMLElement, BodyPortalProps>((
 
       if (testId) { delete element.dataset.testid; }
     };
-  }, [bodyPortalOrderedRefs, className, id, role, slot, ariaLabel, tag, testId]);
+  }, [bodyPortalOrderedRefs, className, id, role, slot, tag, testId]);
+
+  // Runs after every render so a changed aria-* value updates the element without re-inserting it.
+  React.useLayoutEffect(() => {
+    const element = internalRef.current;
+    if (!element) { return; }
+
+    const next: Record<string, string> = {
+      ...(ariaLabel ? { 'aria-label': ariaLabel } : {}),
+      ...Object.fromEntries(
+        Object.entries(props).filter(([name, value]) => name.startsWith('aria-') && value != null)
+          .map(([name, value]) => [name, String(value)])
+      ),
+    };
+
+    appliedAria.current.filter((name) => !(name in next)).forEach((name) => element.removeAttribute(name));
+    Object.entries(next).forEach(([name, value]) => {
+      if (element.getAttribute(name) !== value) { element.setAttribute(name, value); }
+    });
+    appliedAria.current = Object.keys(next);
+  });
 
   // Separate effect for updating styles without removing/reinserting the portal
   React.useLayoutEffect(() => {
