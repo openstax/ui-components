@@ -14,6 +14,14 @@
   outline: none;
 }
 
+/* Forced-colors mode drops box-shadow, so the card needs a border to keep an edge. */
+@media (forced-colors: active) {
+  .modal-card {
+    box-sizing: border-box;
+    border: 0.1rem solid CanvasText;
+  }
+}
+
 .modal-header {
   display: flex;
   align-items: center;

@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import { act, render } from '@testing-library/react';
 import { Mask, Modal, ModalBody, ModalCard, ModalWrapper } from './Modal';
 import userEvent from '@testing-library/user-event';
@@ -51,5 +53,22 @@ describe('Modal', () => {
     });
 
     expect(onClose).toHaveBeenCalled();
+  });
+
+  describe('card edge', () => {
+    // jsdom does not apply stylesheets, so the rule is checked in the source.
+    const css = fs.readFileSync(path.join(__dirname, 'Modal.css'), 'utf8');
+
+    it('has a border in forced-colors mode, which drops its box-shadow', () => {
+      expect(css).toMatch(/@media \(forced-colors: active\)\s*\{\s*\.modal-card\s*\{[^}]*border:/);
+    });
+
+    it('has no border outside forced-colors mode', () => {
+      expect(css).not.toMatch(/^\.modal-card\s*\{[^}]*border:/m);
+    });
+
+    it('keeps its declared width when the border is added', () => {
+      expect(css).toMatch(/@media \(forced-colors: active\)\s*\{\s*\.modal-card\s*\{[^}]*box-sizing:\s*border-box/);
+    });
   });
 });
