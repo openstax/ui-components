@@ -1,4 +1,6 @@
 import { createRef } from "react";
+import fs from "fs";
+import path from "path";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { Tree, TreeChevron, TreeItem, TreeItemContent } from './Tree';
 import { Checkbox } from '../Checkbox/Checkbox';
@@ -185,5 +187,14 @@ describe('Tree', () => {
 
     expect(treeRef.current?.className).toContain('tree');
     expect(itemRef.current?.className).toContain('tree-item');
+  });
+
+  describe('chevron focus style', () => {
+    // jsdom does not apply stylesheets, so the rule is checked in the source.
+    const css = fs.readFileSync(path.join(__dirname, 'Tree.css'), 'utf8');
+
+    it('gives the chevron button an outline when it has keyboard focus', () => {
+      expect(css).toMatch(/\.tree-chevron-button\[data-focus-visible\]\s*\{[^}]*outline:\s*0\.2rem/);
+    });
   });
 });

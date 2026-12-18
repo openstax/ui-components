@@ -139,6 +139,16 @@ are now `#757575` (`palette.darkGray`, the same value as `--ox-color-dark-gray`)
 `#f1f1f1` and 4.61:1 on white. The `SidebarNav` toggle border uses `--ox-color-dark-gray`.
 The icons and the border are visibly darker.
 
+#### Keyboard focus and forced-colors edges in `Tree` and `Modal` (CORE-2906)
+
+The `TreeChevron` button had `all: unset`, which removed its focus ring. It now has a
+`:focus-visible` outline, so the ring shows if the button ever becomes a tab stop. Today
+react-aria keeps it out of the tab order and focus stays on the row.
+
+`ModalCard` had only a `box-shadow` for an edge, which forced-colors mode (Windows contrast
+themes) drops. In forced-colors mode it now has a border, drawn inside its 40rem width. Other
+modes are unchanged.
+
 #### `CloseModalButton` has 3:1 contrast on the modal header (CORE-4150)
 
 The default close button was `--ox-color-neutral-medium` (#a0a0a0) on the modal header's
