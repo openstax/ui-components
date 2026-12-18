@@ -139,6 +139,16 @@ element. `ariaLabel` still works; if both it and `aria-label` are given, `aria-l
 An app should also render the container before the first toast arrives: a live region that
 appears together with its text is not announced.
 
+#### Keyboard focus and forced-colors edges in `Tree` and `Modal` (CORE-2906)
+
+The `TreeChevron` button had `all: unset`, which removed its focus ring. It now has a
+`:focus-visible` outline, so the ring shows if the button ever becomes a tab stop. Today
+react-aria keeps it out of the tab order and focus stays on the row.
+
+`ModalCard` had only a `box-shadow` for an edge, which forced-colors mode (Windows contrast
+themes) drops. In forced-colors mode it now has a border, drawn inside its 40rem width. Other
+modes are unchanged.
+
 #### `CloseModalButton` has 3:1 contrast on the modal header (CORE-4150)
 
 The default close button was `--ox-color-neutral-medium` (#a0a0a0) on the modal header's
