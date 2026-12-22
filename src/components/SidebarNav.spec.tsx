@@ -414,4 +414,14 @@ describe("SidebarNav", () => {
       expect(area).toMatch(/position:\s*absolute/);
     });
   });
+
+  describe("toggle border", () => {
+    // jsdom does not apply stylesheets, so the rule is checked in the source.
+    const css = fs.readFileSync(path.join(__dirname, "SidebarNav", "SidebarNav.css"), "utf8");
+
+    it("uses the palette grey, which is 3:1 or better on white (WCAG 1.4.11)", () => {
+      const toggle = css.match(/\.sidebar-nav-toggle\s*\{([^}]*)\}/)?.[1] ?? "";
+      expect(toggle).toMatch(/border:\s*0\.1rem solid var\(--ox-color-dark-gray\)/);
+    });
+  });
 });
