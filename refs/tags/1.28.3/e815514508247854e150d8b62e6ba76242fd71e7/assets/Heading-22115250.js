@@ -1,0 +1,1 @@
+import{$ as c}from"./VisuallyHidden-7bae2221.js";import{$ as f}from"./useFocusRing-d7d79fd9.js";import{r as m,R as s}from"./index-806d264a.js";const x=m.forwardRef(function(e,a){[e,a]=f(e,a,c);let{children:t,level:l=3,className:r,...o}=e,$=`h${l}`;return s.createElement($,{...o,ref:a,className:r??"react-aria-Heading"},t)});export{x as $};
